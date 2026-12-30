@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manis Taman — Kek &amp; Kuih Buatan Rumah</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF7F2',
+            cocoa: '#3A1F17',
+            blush: '#FAD2DD',
+            mint: '#1E9B7D',
+            mintDark: '#177d64',
+            mutedCocoa: '#6B4B41',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFF7F2;
+      color: #3A1F17;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .soft-shadow {
+      box-shadow: 0 8px 24px -6px rgba(58, 31, 23, 0.08);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 14px rgba(58, 31, 23, 0.05);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =========================
+       HEADER / NAVIGASI RINGKAS
+       ========================= -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-cocoa/10">
+    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#utama" class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-cocoa">
+        <span class="w-8 h-8 rounded-full bg-blush flex items-center justify-center text-sm shadow-sm" aria-hidden="true">🧁</span>
+        <span>Manis Taman</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-cocoa text-cream px-3 py-1.5 rounded-full">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Tutup: 6 ptg
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="utama" class="flex-1 w-full max-w-lg mx-auto pb-28">
+
+    <!-- =========================
+         HERO SECTION (MELENGKUNG)
+         ========================= -->
+    <section class="bg-blush rounded-b-[40px] px-6 pt-6 pb-10 text-center flex flex-col items-center soft-shadow">
+      <!-- Ilustrasi SVG Asli: Kotak Kek Bereben -->
+      <svg class="w-32 h-32 mb-3 drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi kotak kek bereben">
+        <circle cx="60" cy="60" r="52" fill="#FFF7F2" fill-opacity="0.7"/>
+        <path d="M60 36C52 24 38 22 36 30C34 36 46 40 60 40C74 40 86 36 84 30C82 22 68 24 60 36Z" fill="#1E9B7D"/>
+        <rect x="26" y="40" width="68" height="14" rx="5" fill="#3A1F17"/>
+        <rect x="30" y="54" width="60" height="40" rx="8" fill="#FFFFFF"/>
+        <rect x="54" y="40" width="12" height="54" fill="#1E9B7D"/>
+        <circle cx="42" cy="70" r="3" fill="#FAD2DD"/>
+        <circle cx="78" cy="70" r="3" fill="#FAD2DD"/>
+        <circle cx="42" cy="82" r="2" fill="#FAD2DD"/>
+        <circle cx="78" cy="82" r="2" fill="#FAD2DD"/>
+      </svg>
+
+      <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-cocoa mb-2">
+        Kek &amp; Kuih Segar Harian
+      </h1>
+      <p class="text-sm sm:text-base text-mutedCocoa max-w-xs mb-6 leading-relaxed">
+        Dibakar segar dari dapur untuk jiran sekitar taman, minum petang &amp; majlis kecil.
+      </p>
+
+      <div class="w-full max-w-xs flex flex-col gap-2.5">
+        <button type="button" onclick="openOrderModal()" class="w-full inline-flex items-center justify-center gap-2 bg-mint hover:bg-mintDark active:scale-[0.98] transition text-white font-bold text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-mint/30">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.74.98 1-3.65-.24-.37a9.9 9.9 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.91 9.87zm5.44-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          Tempah melalui WhatsApp
+        </button>
+        <a href="#menu" class="text-sm font-semibold text-cocoa/80 hover:text-cocoa underline underline-offset-4 py-1">
+          Lihat Menu &amp; Harga &darr;
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================
+         MENU & HARGA (GRID 2x2)
+         ========================= -->
+    <section id="menu" class="px-4 pt-8 scroll-mt-16">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-extrabold text-cocoa tracking-tight">Menu Pilihan</h2>
+        <span class="text-xs font-semibold text-mutedCocoa bg-white px-3 py-1 rounded-full card-shadow">Tekan + untuk pilih</span>
+      </div>
+
+      <div id="menu-grid" class="grid grid-cols-2 gap-3.5">
+        <!-- Kad menu dijana oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================
+         CARA TEMPAH (3 LANGKAH)
+         ========================= -->
+    <section id="cara-tempah" class="px-4 pt-9">
+      <h2 class="text-xl font-extrabold text-cocoa tracking-tight mb-4">Cara Tempah</h2>
+      <div class="flex flex-col gap-3">
+        <div class="bg-white rounded-2xl p-4 flex items-center gap-3.5 card-shadow">
+          <div class="w-9 h-9 shrink-0 rounded-full bg-cocoa text-cream font-bold text-sm flex items-center justify-center">1</div>
+          <div>
+            <h3 class="font-bold text-sm text-cocoa">Pilih menu &amp; tarikh</h3>
+            <p class="text-xs text-mutedCocoa">Tekan butang + pada kek atau kuih pilihan anda di atas.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 flex items-center gap-3.5 card-shadow">
+          <div class="w-9 h-9 shrink-0 rounded-full bg-cocoa text-cream font-bold text-sm flex items-center justify-center">2</div>
+          <div>
+            <h3 class="font-bold text-sm text-cocoa">WhatsApp &amp; sahkan slot</h3>
+            <p class="text-xs text-mutedCocoa">Hantar senarai pesanan terus ke WhatsApp kami untuk pengesahan.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 flex items-center gap-3.5 card-shadow">
+          <div class="w-9 h-9 shrink-0 rounded-full bg-cocoa text-cream font-bold text-sm flex items-center justify-center">3</div>
+          <div>
+            <h3 class="font-bold text-sm text-cocoa">Ambil atau penghantaran</h3>
+            <p class="text-xs text-mutedCocoa">Boleh ambil sendiri atau kami hantar terus ke depan pintu rumah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         KAWASAN PENGHANTARAN
+         ========================= -->
+    <section class="px-4 pt-9 pb-4">
+      <div class="bg-cocoa text-cream rounded-3xl p-5 text-center soft-shadow">
+        <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush/20 text-blush mb-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h2 class="text-base font-extrabold text-blush mb-1">Kawasan Penghantaran</h2>
+        <p class="text-sm leading-relaxed text-cream/90 mb-3">
+          Sekitar <strong>Taman Melati</strong> &amp; kawasan berdekatan.<br>
+          Hantaran setiap hari jam <strong>10 pagi &ndash; 5 ptg</strong>.
+        </p>
+        <p class="text-xs text-cream/70">
+          *Sila tempah sekurang-kurangnya 2 hari awal untuk tempahan majlis.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       BAR BAWAH MELEKAT (TROLLEY)
+       ========================= -->
+  <div id="floating-bar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-cocoa/10 px-4 py-3 shadow-[0_-6px_20px_rgba(58,31,23,0.08)]">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <span id="bar-item-count" class="text-xs font-semibold text-mutedCocoa">0 item dipilih</span>
+        <span id="bar-total-price" class="text-lg font-extrabold text-cocoa leading-tight">RM0</span>
+      </div>
+      <button type="button" onclick="openOrderModal()" class="flex-1 max-w-[230px] inline-flex items-center justify-center gap-2 bg-mint hover:bg-mintDark active:scale-[0.98] transition text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md shadow-mint/25">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.74.98 1-3.65-.24-.37a9.9 9.9 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.91 9.87zm5.44-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+        Tempah melalui WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================
+       MODAL BORANG TEMPAHAN
+       ========================= -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-cocoa/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-cocoa">Sahkan Tempahan Anda</h3>
+        <button type="button" onclick="closeOrderModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-cocoa/10 text-cocoa font-bold flex items-center justify-center hover:bg-cocoa/20">&times;</button>
+      </div>
+
+      <!-- Ringkasan Pesanan -->
+      <div id="modal-summary" class="bg-white rounded-2xl p-3.5 mb-4 card-shadow text-sm">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Borang Maklumat Pelanggan -->
+      <form id="order-form" onsubmit="sendWhatsApp(event)" class="flex flex-col gap-3">
+        <div>
+          <label for="cust-name" class="block text-xs font-bold text-cocoa mb-1">Nama Anda</label>
+          <input id="cust-name" type="text" required placeholder="Contoh: Puan Aina" class="w-full bg-white border border-cocoa/15 rounded-xl px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-mint">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cust-date" class="block text-xs font-bold text-cocoa mb-1">Tarikh Ambil/Hantar</label>
+            <input id="cust-date" type="date" required class="w-full bg-white border border-cocoa/15 rounded-xl px-3 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-mint">
+          </div>
+          <div>
+            <label for="cust-method" class="block text-xs font-bold text-cocoa mb-1">Cara Terima</label>
+            <select id="cust-method" class="w-full bg-white border border-cocoa/15 rounded-xl px-3 py-2.5 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-mint">
+              <option value="Penghantaran ke rumah">Hantar ke rumah</option>
+              <option value="Ambil sendiri">Ambil sendiri</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="cust-note" class="block text-xs font-bold text-cocoa mb-1">Alamat / Nota Tambahan (Pilihan)</label>
+          <textarea id="cust-note" rows="2" placeholder="Contoh: No. 12, Jalan Melati 3. Kurang manis." class="w-full bg-white border border-cocoa/15 rounded-xl px-3.5 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-mint"></textarea>
+        </div>
+
+        <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 bg-mint hover:bg-mintDark active:scale-[0.98] transition text-white font-bold text-base py-3.5 rounded-2xl shadow-lg shadow-mint/30">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.74.98 1-3.65-.24-.37a9.9 9.9 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.91 9.87zm5.44-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          Hantar ke WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast (pengganti alert) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-cocoa text-cream text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // =========================================
+    // DATA MENU & KONFIGURASI WHATSAPP
+    // =========================================
+    // Sila tukar nombor WhatsApp di bawah kepada nombor sebenar anda (tanpa tanda + atau sengkang)
+    const WHATSAPP_NUMBER = '60123456789';
+
+    const menuItems = [
+      {
+        id: 'kek-gula-hangus',
+        name: 'Kek Gula Hangus',
+        unit: '1 biji',
+        price: 45,
+        bg: '#FDEBD0',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#9C640C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M12 7V4"/></svg>`
+      },
+      {
+        id: 'brownies-kedut',
+        name: 'Brownies Kedut',
+        unit: '8 inci',
+        price: 50,
+        bg: '#EBDEF0',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#3A1F17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M9 8v12"/><path d="M15 8v12"/></svg>`
+      },
+      {
+        id: 'kuih-talam',
+        name: 'Kuih Talam',
+        unit: '16 keping',
+        price: 28,
+        bg: '#D4EFDF',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#1E9B7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="6" rx="1"/><rect x="4" y="12" width="16" height="6" rx="1"/></svg>`
+      },
+      {
+        id: 'karipap-pusing',
+        name: 'Karipap Pusing',
+        unit: '10 biji',
+        price: 15,
+        bg: '#FADBD8',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#922B21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4.4 3.6-8 8-8s8 3.6 8 8H4Z"/><path d="M6 15c1 2 11 2 12 0"/></svg>`
+      }
+    ];
+
+    // Simpan kuantiti setiap item dalam troli
+    const cart = {};
+
+    // =========================================
+    // PAPAR KAD MENU
+    // =========================================
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = menuItems.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl p-3.5 card-shadow flex flex-col justify-between transition ${qty > 0 ? 'ring-2 ring-mint' : ''}">
+            <div>
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2.5" style="background:${item.bg};">
+                ${item.icon}
+              </div>
+              <h3 class="font-bold text-sm text-cocoa leading-snug mb-1 text-center">${item.name}</h3>
+              <p class="text-xs text-mutedCocoa text-center mb-3">${item.unit} &middot; <span class="font-extrabold text-mint">RM${item.price}</span></p>
+            </div>
+
+            ${qty === 0 ? `
+              <button type="button" onclick="updateQty('${item.id}', 1)" class="w-full py-2 rounded-xl bg-cream hover:bg-blush/60 text-cocoa font-bold text-xs transition active:scale-95">
+                + Tambah
+              </button>
+            ` : `
+              <div class="flex items-center justify-between bg-cream rounded-xl p-1">
+                <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-cocoa font-extrabold shadow-sm active:scale-95">-</button>
+                <span class="text-sm font-extrabold text-cocoa">${qty}</span>
+                <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-mint text-white font-extrabold shadow-sm active:scale-95">+</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      updateFloatingBar();
+    }
+
+    // Kemas kini kuantiti item
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+    }
+
+    // Kira jumlah item & harga
+    function getTotals() {
+      let count = 0;
+      let total = 0;
+      menuItems.forEach(item => {
+        const qty = cart[item.id] || 0;
+        count += qty;
+        total += qty * item.price;
+      });
+      return { count, total };
+    }
+
+    function updateFloatingBar() {
+      const { count, total } = getTotals();
+      document.getElementById('bar-item-count').textContent = `${count} item dipilih`;
+      document.getElementById('bar-total-price').textContent = `RM${total}`;
+    }
+
+    // =========================================
+    // MODAL TEMPAHAN & WHATSAPP
+    // =========================================
+    function openOrderModal() {
+      const { count, total } = getTotals();
+      const summary = document.getElementById('modal-summary');
+
+      if (count === 0) {
+        summary.innerHTML = `<p class="text-mutedCocoa text-xs">Anda belum memilih menu lagi. Anda masih boleh teruskan untuk bertanya melalui WhatsApp, atau tutup borang ini untuk pilih menu dahulu.</p>`;
+      } else {
+        const lines = menuItems
+          .filter(item => cart[item.id] > 0)
+          .map(item => `
+            <div class="flex justify-between py-1 border-b border-cocoa/5 last:border-0">
+              <span class="font-medium text-cocoa">${cart[item.id]}x ${item.name}</span>
+              <span class="font-bold text-cocoa">RM${cart[item.id] * item.price}</span>
+            </div>
+          `).join('');
+        summary.innerHTML = `
+          ${lines}
+          <div class="flex justify-between pt-2 mt-1 border-t border-cocoa/10 text-sm">
+            <span class="font-extrabold text-cocoa">Jumlah Anggaran</span>
+            <span class="font-extrabold text-mint">RM${total}</span>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const date = document.getElementById('cust-date').value;
+      const method = document.getElementById('cust-method').value;
+      const note = document.getElementById('cust-note').value.trim();
+      const { count, total } = getTotals();
+
+      let message = `Salam Manis Taman! Saya *${name}* ingin membuat tempahan:\n\n`;
+
+      if (count > 0) {
+        menuItems.forEach(item => {
+          const qty = cart[item.id] || 0;
+          if (qty > 0) {
+            message += `- ${qty}x ${item.name} (RM${qty * item.price})\n`;
+          }
+        });
+        message += `\n*Jumlah Anggaran: RM${total}*\n`;
+      } else {
+        message += `- (Belum pilih menu / ingin bertanya)\n`;
+      }
+
+      message += `\nTarikh: ${date}\nCara terima: ${method}`;
+      if (note) message += `\nCatatan/Alamat: ${note}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+      showToast('Membuka WhatsApp untuk hantar tempahan...');
+      closeOrderModal();
+    }
+
+    // Tetapkan tarikh lalai kepada lusa (2 hari awal)
+    (function init() {
+      const dateInput = document.getElementById('cust-date');
+      const d = new Date();
+      d.setDate(d.getDate() + 2);
+      dateInput.value = d.toISOString().split('T')[0];
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>
